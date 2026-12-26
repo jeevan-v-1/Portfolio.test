@@ -85,6 +85,10 @@ const openVideo=createVideoViewer();
 function renderProjects(projects){
   const gallery=document.querySelector('.gallery');
   if(!gallery||!Array.isArray(projects)||!projects.length)return;
+  gallery.classList.add('gallery--carousel');
+  gallery.setAttribute('role','region');
+  gallery.setAttribute('aria-label','Portfolio projects carousel');
+  gallery.setAttribute('tabindex','0');
   gallery.replaceChildren();
   projects.forEach(project=>{
     const article=document.createElement('article');article.className='project';
