@@ -253,3 +253,61 @@ body.video-viewer-open{overflow:hidden}
   .gallery--carousel>.project{flex:0 0 82vw}
   .gallery--carousel .media-placeholder{height:240px}
 }
+
+
+/* Four-slot coverflow carousel: the centred project is full size; neighbours stay smaller */
+.gallery.gallery--carousel{
+  display:flex;
+  align-items:center;
+  gap:clamp(14px,3vw,28px);
+  overflow-x:auto;
+  overflow-y:visible;
+  padding:28px 16% 38px;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:16%;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:#82917b #e9dfd3;
+}
+.gallery--carousel>.project{
+  flex:0 0 38%;
+  min-width:0;
+  scroll-snap-align:center;
+  transform:scale(.78);
+  transform-origin:center center;
+  opacity:.72;
+  transition:transform .35s ease,opacity .35s ease;
+}
+.gallery--carousel>.project.is-centre{
+  transform:scale(1);
+  opacity:1;
+}
+.gallery--carousel .media-placeholder{height:250px;border-radius:18px}
+.gallery--carousel .project--empty .media-placeholder{
+  display:grid;place-items:center;
+  border:1px dashed #9eac97;
+  background:linear-gradient(145deg,#e7eade,#eee5da);
+  color:#82917b;
+  font-size:11px;
+  letter-spacing:.2em;
+}
+.gallery--carousel .project--empty h3{color:#49382b}
+.gallery--carousel .project--empty p{color:#9b8d7f}
+.gallery--carousel::-webkit-scrollbar{height:7px}
+.gallery--carousel::-webkit-scrollbar-track{background:#e9dfd3;border-radius:20px}
+.gallery--carousel::-webkit-scrollbar-thumb{background:#82917b;border-radius:20px}
+@media(max-width:700px){
+  .gallery.gallery--carousel{
+    gap:10px;
+    margin:0 -8vw;
+    padding:24px 16vw 32px;
+    scroll-padding-inline:16vw;
+  }
+  .gallery--carousel>.project{flex:0 0 68vw;transform:scale(.78)}
+  .gallery--carousel>.project.is-centre{transform:scale(1)}
+  .gallery--carousel .media-placeholder{height:220px}
+}
+@media(prefers-reduced-motion:reduce){
+  .gallery--carousel>.project{transition:none}
+}
