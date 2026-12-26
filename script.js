@@ -84,24 +84,24 @@ const openVideo=createVideoViewer();
 
 function renderProjects(projects){
   const gallery=document.querySelector('.gallery');
-  if(!gallery||!Array.isArray(projects)||!projects.length)return;
+  if(!gallery)return;
   gallery.classList.add('gallery--carousel');
   gallery.setAttribute('role','region');
   gallery.setAttribute('aria-label','Portfolio projects carousel');
   gallery.setAttribute('tabindex','0');
   gallery.replaceChildren();
-  projects.forEach(project=>{
+
+  const items=Array.isArray(projects)?projects.slice(0,4):[];
+  items.forEach(project=>{
     const article=document.createElement('article');article.className='project';
     const media=document.createElement('div');media.className='media-placeholder';
     const url=safeText(project.media_url);
     const title=safeText(project.title,'Untitled project');
-    const video=url&&/^https?:\/\//i.test(url)?getVideoSource(url):null;
+    const video=url&&/^https?:\\/\\//i.test(url)?getVideoSource(url):null;
     if(video){
       media.classList.add('media-placeholder--video');
-      const preview=document.createElement('button');
-      preview.type='button';
+      const preview=document.createElement('div');
       preview.className='video-thumbnail';
-      preview.setAttribute('aria-label','Open video: '+title);
       if(video.thumbnail){
         const image=document.createElement('img');
         image.src=video.thumbnail;image.alt='';image.loading='lazy';
@@ -118,18 +118,16 @@ function renderProjects(projects){
         fallback.textContent='VIDEO PREVIEW';
         preview.append(fallback);
       }
-      preview.addEventListener('click',()=>openVideo(video,title));
       media.append(preview);
       const watch=document.createElement('button');
-      watch.type='button';
-      watch.className='button video-watch-button';
+      watch.type='button';watch.className='button video-watch-button';
       watch.textContent='WATCH VIDEO';
       watch.addEventListener('click',()=>openVideo(video,title));
       const heading=document.createElement('h3');heading.textContent=title;
       const description=document.createElement('p');description.textContent=safeText(project.description);
       article.append(media,watch,heading,description);
     }else{
-      if(url&&/^https?:\/\//i.test(url)){
+      if(url&&/^https?:\\/\\//i.test(url)){
         const img=document.createElement('img');
         img.src=url;img.alt=title;img.loading='lazy';img.style.cssText='width:100%;height:100%;object-fit:cover';
         media.replaceChildren(img);
@@ -142,6 +140,31 @@ function renderProjects(projects){
     }
     gallery.append(article);
   });
+
+  while(gallery.children.length<4){
+    const slot=gallery.children.length+1;
+    const article=document.createElement('article');article.className='project project--empty';
+    const media=document.createElement('div');media.className='media-placeholder';
+    media.textContent='VIDEO '+String(slot).padStart(2,'0');
+    const heading=document.createElement('h3');heading.textContent='Your next project';
+    const description=document.createElement('p');description.textContent='Video coming soon';
+    article.append(media,heading,description);
+    gallery.append(article);
+  }
+
+  const updateCentre=()=>{
+    const centre=gallery.getBoundingClientRect().left+gallery.clientWidth/2;
+    let closest=null,closestDistance=Infinity;
+    [...gallery.children].forEach(card=>{
+      const rect=card.getBoundingClientRect();
+      const distance=Math.abs(rect.left+rect.width/2-centre);
+      if(distance<closestDistance){closest=card;closestDistance=distance;}
+    });
+    [...gallery.children].forEach(card=>card.classList.toggle('is-centre',card===closest));
+  };
+  gallery.addEventListener('scroll',updateCentre,{passive:true});
+  window.addEventListener('resize',updateCentre);
+  requestAnimationFrame(updateCentre);
 }
 async function loadPortfolio(){
   try{
@@ -163,7 +186,7 @@ async function loadPortfolio(){
     if(role)setText('.hero-copy .eyebrow',role.toUpperCase());
     if(bio){setText('.intro',bio);setText('.about > p:last-child',bio);}
     if(email){const contactLink=document.querySelector('.contact .button');if(contactLink)contactLink.href='mailto:'+email;}
-    renderProjects(data.projects);
+    renderProjects(data.projects||[]);
   }catch(error){console.warn('Could not load live portfolio data:',error);}
 }
 loadPortfolio();
