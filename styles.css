@@ -216,3 +216,40 @@ body.video-viewer-open{overflow:hidden}
 .video-thumbnail img,.video-thumbnail video,.video-thumbnail__fallback{border-radius:18px}
 .video-thumbnail__play{display:none}
 .video-watch-button{border-radius:14px}
+
+
+/* Horizontal video/project carousel */
+.gallery.gallery--carousel{
+  display:flex;
+  gap:24px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:8px 4px 24px;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:4px;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:#82917b #e9dfd3;
+}
+.gallery--carousel>.project{
+  flex:0 0 clamp(280px,36vw,390px);
+  min-width:0;
+  scroll-snap-align:start;
+}
+.gallery--carousel .media-placeholder{
+  height:250px;
+}
+.gallery--carousel::-webkit-scrollbar{height:7px}
+.gallery--carousel::-webkit-scrollbar-track{background:#e9dfd3;border-radius:20px}
+.gallery--carousel::-webkit-scrollbar-thumb{background:#82917b;border-radius:20px}
+@media(max-width:700px){
+  .gallery.gallery--carousel{
+    gap:16px;
+    margin-right:-8vw;
+    padding-right:8vw;
+    scroll-padding-inline:0;
+  }
+  .gallery--carousel>.project{flex:0 0 82vw}
+  .gallery--carousel .media-placeholder{height:240px}
+}
