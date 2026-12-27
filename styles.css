@@ -434,3 +434,40 @@ body.video-viewer-open{overflow:hidden}
   .gallery.gallery--carousel>.project.is-centre{transform:scale(1)}
   .gallery.gallery--carousel .media-placeholder{height:clamp(210px,64vw,280px)}
 }
+
+
+/* Final carousel sizing: show both neighbouring cards around the centred card */
+.gallery.gallery--carousel{
+  padding-left:28%;
+  padding-right:28%;
+  scroll-padding-left:28%;
+  scroll-padding-right:28%;
+  gap:18px;
+}
+.gallery.gallery--carousel>.project{
+  flex:0 0 44%;
+  scroll-snap-align:center;
+  scroll-snap-stop:always;
+  transform:scale(.78);
+  opacity:.68;
+  z-index:1;
+}
+.gallery.gallery--carousel>.project.is-centre{
+  transform:scale(1);
+  opacity:1;
+  z-index:3;
+}
+@media(max-width:700px){
+  .gallery.gallery--carousel{
+    padding-left:15%;
+    padding-right:15%;
+    scroll-padding-left:15%;
+    scroll-padding-right:15%;
+    gap:12px;
+  }
+  .gallery.gallery--carousel>.project{
+    flex:0 0 70%;
+    transform:scale(.78);
+  }
+  .gallery.gallery--carousel>.project.is-centre{transform:scale(1)}
+}
