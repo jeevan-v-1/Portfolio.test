@@ -157,10 +157,12 @@ function renderProjects(projects){
     if(centreFrame)return;
     centreFrame=requestAnimationFrame(()=>{
       centreFrame=0;
-      const centre=gallery.scrollLeft+gallery.clientWidth/2;
+      const galleryRect=gallery.getBoundingClientRect();
+      const centre=galleryRect.left+galleryRect.width/2;
       let closest=null,closestDistance=Infinity;
       [...gallery.children].forEach(card=>{
-        const cardCentre=card.offsetLeft+card.offsetWidth/2;
+        const rect=card.getBoundingClientRect();
+        const cardCentre=rect.left+rect.width/2;
         const distance=Math.abs(cardCentre-centre);
         if(distance<closestDistance){closest=card;closestDistance=distance;}
       });
