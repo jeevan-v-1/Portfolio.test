@@ -152,15 +152,20 @@ function renderProjects(projects){
     gallery.append(article);
   }
 
+  let centreFrame=0;
   const updateCentre=()=>{
-    const centre=gallery.getBoundingClientRect().left+gallery.clientWidth/2;
-    let closest=null,closestDistance=Infinity;
-    [...gallery.children].forEach(card=>{
-      const rect=card.getBoundingClientRect();
-      const distance=Math.abs(rect.left+rect.width/2-centre);
-      if(distance<closestDistance){closest=card;closestDistance=distance;}
+    if(centreFrame)return;
+    centreFrame=requestAnimationFrame(()=>{
+      centreFrame=0;
+      const centre=gallery.getBoundingClientRect().left+gallery.clientWidth/2;
+      let closest=null,closestDistance=Infinity;
+      [...gallery.children].forEach(card=>{
+        const rect=card.getBoundingClientRect();
+        const distance=Math.abs((rect.left+rect.right)/2-centre);
+        if(distance<closestDistance){closest=card;closestDistance=distance;}
+      });
+      [...gallery.children].forEach(card=>card.classList.toggle('is-centre',card===closest));
     });
-    [...gallery.children].forEach(card=>card.classList.toggle('is-centre',card===closest));
   };
   gallery.addEventListener('scroll',updateCentre,{passive:true});
   window.addEventListener('resize',updateCentre);
