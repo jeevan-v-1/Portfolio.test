@@ -311,3 +311,75 @@ body.video-viewer-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .gallery--carousel>.project{transition:none}
 }
+
+
+/* Coverflow carousel matching the selected-project sketch */
+.gallery.gallery--carousel{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:18px;
+  width:calc(100% + 18vw);
+  margin-left:-9vw;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:30px 14vw 42px;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:14vw;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.gallery.gallery--carousel::-webkit-scrollbar{display:none}
+.gallery.gallery--carousel>.project{
+  flex:0 0 72vw;
+  max-width:720px;
+  min-width:0;
+  scroll-snap-align:center;
+  transform:scale(.78);
+  transform-origin:center center;
+  opacity:.68;
+  transition:transform .38s cubic-bezier(.2,.7,.2,1),opacity .38s ease;
+}
+.gallery.gallery--carousel>.project.is-centre{
+  transform:scale(1);
+  opacity:1;
+  z-index:2;
+}
+.gallery.gallery--carousel .media-placeholder{
+  height:clamp(220px,32vw,360px);
+  border-radius:22px;
+  overflow:hidden;
+}
+.gallery.gallery--carousel .project--empty .media-placeholder{
+  display:grid;
+  place-items:center;
+  border:1px dashed #9eac97;
+  background:linear-gradient(145deg,#e7eade,#eee5da);
+  color:#82917b;
+  font-size:11px;
+  letter-spacing:.2em;
+}
+.gallery.gallery--carousel .project h3,
+.gallery.gallery--carousel .project p{
+  text-align:center;
+}
+@media(max-width:700px){
+  .gallery.gallery--carousel{
+    width:calc(100% + 16vw);
+    margin-left:-8vw;
+    gap:12px;
+    padding:24px 12vw 34px;
+    scroll-padding-inline:12vw;
+  }
+  .gallery.gallery--carousel>.project{
+    flex:0 0 76vw;
+    max-width:none;
+    transform:scale(.78);
+  }
+  .gallery.gallery--carousel>.project.is-centre{transform:scale(1)}
+  .gallery.gallery--carousel .media-placeholder{height:260px}
+}
+@media(prefers-reduced-motion:reduce){
+  .gallery.gallery--carousel>.project{transition:none}
+}
