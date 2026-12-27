@@ -526,3 +526,39 @@ html,body{max-width:100%;overflow-x:hidden}
   .gallery.gallery--carousel>.project.is-centre{transform:scale(1)}
   .gallery.gallery--carousel .media-placeholder{height:clamp(210px,62vw,270px)}
 }
+
+
+/* Final carousel layout: five cards, fixed media ratios, no zoom effect */
+.gallery.gallery--carousel>.project,
+.gallery.gallery--carousel>.project.is-centre{
+  transform:none !important;
+  opacity:1 !important;
+  transition:none !important;
+}
+.gallery.gallery--carousel>.project:nth-child(1) .media-placeholder,
+.gallery.gallery--carousel>.project:nth-child(4) .media-placeholder{
+  aspect-ratio:4 / 3;
+}
+.gallery.gallery--carousel>.project:nth-child(2) .media-placeholder,
+.gallery.gallery--carousel>.project:nth-child(5) .media-placeholder{
+  aspect-ratio:9 / 16;
+}
+.gallery.gallery--carousel>.project:nth-child(3) .media-placeholder{
+  aspect-ratio:16 / 9;
+}
+.gallery.gallery--carousel .media-placeholder{
+  height:auto !important;
+  min-height:0;
+  width:100%;
+}
+.gallery.gallery--carousel .media-placeholder--video,
+.gallery.gallery--carousel .video-thumbnail{
+  height:100%;
+}
+.gallery.gallery--carousel .video-thumbnail img,
+.gallery.gallery--carousel .video-thumbnail video,
+.gallery.gallery--carousel .video-thumbnail__fallback{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
