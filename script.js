@@ -157,19 +157,24 @@ function renderProjects(projects){
     if(centreFrame)return;
     centreFrame=requestAnimationFrame(()=>{
       centreFrame=0;
-      const centre=gallery.getBoundingClientRect().left+gallery.clientWidth/2;
+      const centre=gallery.scrollLeft+gallery.clientWidth/2;
       let closest=null,closestDistance=Infinity;
       [...gallery.children].forEach(card=>{
-        const rect=card.getBoundingClientRect();
-        const distance=Math.abs((rect.left+rect.right)/2-centre);
+        const cardCentre=card.offsetLeft+card.offsetWidth/2;
+        const distance=Math.abs(cardCentre-centre);
         if(distance<closestDistance){closest=card;closestDistance=distance;}
       });
-      [...gallery.children].forEach(card=>card.classList.toggle('is-centre',card===closest));
+      [...gallery.children].forEach(card=>{
+        card.classList.toggle('is-centre',card===closest);
+      });
     });
   };
   gallery.addEventListener('scroll',updateCentre,{passive:true});
+  gallery.addEventListener('scrollend',updateCentre,{passive:true});
+  gallery.addEventListener('touchend',updateCentre,{passive:true});
+  gallery.addEventListener('pointerup',updateCentre,{passive:true});
   window.addEventListener('resize',updateCentre);
-  requestAnimationFrame(updateCentre);
+  updateCentre();
 }
 async function loadPortfolio(){
   try{
