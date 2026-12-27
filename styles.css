@@ -383,3 +383,54 @@ body.video-viewer-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .gallery.gallery--carousel>.project{transition:none}
 }
+
+
+/* Responsive horizontal coverflow: desktop and mobile */
+#work{overflow:hidden}
+.gallery.gallery--carousel{
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  margin:0;
+  padding:32px 24% 40px;
+  gap:20px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:24%;
+  scroll-behavior:smooth;
+  touch-action:pan-x pan-y;
+  -webkit-overflow-scrolling:touch;
+}
+.gallery.gallery--carousel>.project{
+  box-sizing:border-box;
+  flex:0 0 52%;
+  max-width:560px;
+  transform:scale(.78);
+  scroll-snap-align:center;
+}
+.gallery.gallery--carousel>.project.is-centre{transform:scale(1)}
+.gallery.gallery--carousel .media-placeholder{
+  width:100%;
+  height:clamp(230px,30vw,360px);
+}
+@media(min-width:1000px){
+  .gallery.gallery--carousel{padding-inline:27%;scroll-padding-inline:27%;gap:24px}
+  .gallery.gallery--carousel>.project{flex-basis:46%}
+}
+@media(max-width:700px){
+  .gallery.gallery--carousel{
+    width:100%;
+    margin:0;
+    padding:24px 12% 32px;
+    gap:12px;
+    scroll-padding-inline:12%;
+  }
+  .gallery.gallery--carousel>.project{
+    flex:0 0 76%;
+    max-width:none;
+    transform:scale(.78);
+  }
+  .gallery.gallery--carousel>.project.is-centre{transform:scale(1)}
+  .gallery.gallery--carousel .media-placeholder{height:clamp(210px,64vw,280px)}
+}
