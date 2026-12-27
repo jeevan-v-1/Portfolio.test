@@ -91,7 +91,7 @@ function renderProjects(projects){
   gallery.setAttribute('tabindex','0');
   gallery.replaceChildren();
 
-  const items=Array.isArray(projects)?projects.slice(0,4):[];
+  const items=Array.isArray(projects)?projects.slice(0,5):[];
   items.forEach(project=>{
     const article=document.createElement('article');article.className='project';
     const media=document.createElement('div');media.className='media-placeholder';
@@ -141,7 +141,7 @@ function renderProjects(projects){
     gallery.append(article);
   });
 
-  while(gallery.children.length<4){
+  while(gallery.children.length<5){
     const slot=gallery.children.length+1;
     const article=document.createElement('article');article.className='project project--empty';
     const media=document.createElement('div');media.className='media-placeholder';
