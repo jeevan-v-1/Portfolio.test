@@ -97,7 +97,7 @@ function renderProjects(projects){
     const media=document.createElement('div');media.className='media-placeholder';
     const url=safeText(project.media_url);
     const title=safeText(project.title,'Untitled project');
-    const video=url&&/^https?:\\/\\//i.test(url)?getVideoSource(url):null;
+    const video=url&&/^https?:\/\//i.test(url)?getVideoSource(url):null;
     if(video){
       media.classList.add('media-placeholder--video');
       const preview=document.createElement('div');
@@ -127,7 +127,7 @@ function renderProjects(projects){
       const description=document.createElement('p');description.textContent=safeText(project.description);
       article.append(media,watch,heading,description);
     }else{
-      if(url&&/^https?:\\/\\//i.test(url)){
+      if(url&&/^https?:\/\//i.test(url)){
         const img=document.createElement('img');
         img.src=url;img.alt=title;img.loading='lazy';img.style.cssText='width:100%;height:100%;object-fit:cover';
         media.replaceChildren(img);
